@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математикалық Бәйге</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            overflow-x: hidden;
+        }
+
+        .track {
+            background: repeating-linear-gradient(
+                90deg,
+                #4ade80 0px,
+                #4ade80 50px,
+                #22c55e 50px,
+                #22c55e 100px
+            );
+            height: 160px;
+            position: relative;
+            border-radius: 80px;
+            box-shadow: inset 0 6px 15px rgba(0,0,0,0.25);
+            border: 6px solid #166534;
+        }
+
+        .horse-container {
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 180px;
+            height: 180px;
+            position: absolute;
+            z-index: 10;
+            top: -10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .horse-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .flag-box {
+            position: absolute;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+        }
+
+        .flag {
+            width: 45px;
+            height: 35px;
+            clip-path: polygon(0% 0%, 100% 0%, 85% 50%, 100% 100%, 0% 100%);
+            border: 2px solid white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 40px;
+            top: 0;
+            bottom: 0;
+            width: 25px;
+            background: repeating-linear-gradient(
+                0deg,
+                #000 0px,
+                #000 20px,
+                #fff 20px,
+                #fff 40px
+            );
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        .modal-bg {
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .team-1-glow { 
+            filter: drop-shadow(0 0 12px rgba(37, 99, 235, 0.8)) hue-rotate(200deg); 
+        }
+        .team-2-glow { 
+            filter: drop-shadow(0 0 12px rgba(234, 88, 12, 0.8)) hue-rotate(0deg); 
+        }
+
+        .btn-hover {
+            transition: all 0.3s;
+        }
+        .btn-hover:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-6">
+
+    <header class="text-center mb-8">
+        <h1 class="text-6xl font-black text-blue-900 drop-shadow-2xl tracking-tighter uppercase">БӘЙГЕ</h1>
+        <div class="h-1.5 w-40 bg-yellow-500 mx-auto mt-2 rounded-full"></div>
+        <p class="text-blue-800 font-bold text-xl mt-4">Математикалық-логикалық сайыс</p>
+    </header>
+
+    <main class="w-full max-w-6xl bg-white/95 rounded-[60px] p-12 shadow-2xl relative border-t-[12px] border-blue-600">
+        
+        <!-- Команда ТҰЛПАР -->
+        <div class="mb-16">
+            <div class="flex justify-between items-end mb-4 px-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-6 h-12 bg-blue-600 rounded-lg"></div>
+                    <span class="font-black text-4xl text-blue-900 uppercase tracking-widest">«ТҰЛПАР»</span>
+                </div>
+                <div id="score1" class="bg-blue-600 text-white px-10 py-3 rounded-3xl font-black text-3xl shadow-lg border-b-4 border-blue-800">0 ұпай</div>
+            </div>
+            <div class="track">
+                <div class="finish-line"></div>
+                <div id="horse1" class="horse-container" style="left: 0%;">
+                    <div class="flag-box">
+                        <div class="flag bg-blue-600"></div>
+                    </div>
+                    <img src="https://usagif.com/wp-content/uploads/gifs/gif-horse-107.gif" alt="Анимированная лошадь Тулпар" class="horse-img team-1-glow">
+                </div>
+            </div>
+        </div>
+
+        <!-- Команда СУҢҚАР -->
+        <div class="mb-12">
+            <div class="flex justify-between items-end mb-4 px-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-6 h-12 bg-orange-600 rounded-lg"></div>
+                    <span class="font-black text-4xl text-orange-900 uppercase tracking-widest">«СУҢҚАР»</span>
+                </div>
+                <div id="score2" class="bg-orange-600 text-white px-10 py-3 rounded-3xl font-black text-3xl shadow-lg border-b-4 border-orange-800">0 ұпай</div>
+            </div>
+            <div class="track">
+                <div class="finish-line"></div>
+                <div id="horse2" class="horse-container" style="left: 0%;">
+                    <div class="flag-box">
+                        <div class="flag bg-orange-600"></div>
+                    </div>
+                    <img src="https://usagif.com/wp-content/uploads/gifs/gif-horse-107.gif" alt="Анимированная лошадь Сункар" class="horse-img team-2-glow">
+                </div>
+            </div>
+        </div>
+
+        <!-- Управление -->
+        <div class="flex flex-col md:flex-row gap-8 justify-center mt-14 mb-8">
+            <button onclick="openQuestion(1)" class="bg-blue-600 text-white px-14 py-7 rounded-[35px] font-black text-3xl shadow-xl btn-hover hover:bg-blue-700 border-b-8 border-blue-900 uppercase">
+                1-ТОП СҰРАҒЫ
+            </button>
+            <button onclick="resetGame()" class="bg-gray-100 text-gray-500 px-10 py-7 rounded-[35px] font-bold text-xl shadow-md btn-hover hover:bg-gray-200 border-b-4 border-gray-300 uppercase">
+                ЖАҢА ОЙЫН
+            </button>
+            <button onclick="openQuestion(2)" class="bg-orange-600 text-white px-14 py-7 rounded-[35px] font-black text-3xl shadow-xl btn-hover hover:bg-orange-700 border-b-8 border-orange-900 uppercase">
+                2-ТОП СҰРАҒЫ
+            </button>
+        </div>
+
+        <!-- Автор -->
+        <div class="text-center pt-6 border-t border-gray-100">
+            <p class="text-gray-400 font-bold italic text-lg uppercase tracking-widest">Авторы: Nazerke Tanatarova</p>
+        </div>
+    </main>
+
+    <!-- Окно вопроса -->
+    <div id="modal" class="fixed inset-0 modal-bg hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-[60px] p-14 max-w-3xl w-full shadow-2xl border-b-[15px] border-blue-100">
+            <div id="modal-content">
+                <div class="flex items-center gap-6 mb-10">
+                    <div id="modal-team-color" class="w-5 h-14 rounded-full"></div>
+                    <h2 id="question-header" class="text-5xl font-black text-gray-900">Сұрақ</h2>
+                </div>
+                <p id="question-text" class="text-4xl mb-12 text-gray-800 font-bold leading-tight bg-blue-50/70 p-12 rounded-[50px] border-4 border-dashed border-blue-300 text-center shadow-inner"></p>
+                
+                <div id="options" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <!-- Options -->
+                </div>
+
+                <div class="flex justify-center">
+                    <button onclick="closeModal()" class="text-gray-400 font-black hover:text-gray-600 transition-colors uppercase tracking-[0.2em] text-xl">Жабу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Победный экран -->
+    <div id="win-modal" class="fixed inset-0 modal-bg hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-[70px] p-20 max-w-2xl w-full text-center shadow-2xl relative border-[10px] border-yellow-400">
+            <div class="text-[150px] mb-10 leading-none">🏇🏆</div>
+            <h3 id="winner-name" class="text-6xl font-black text-gray-900 mb-6 uppercase tracking-tight"></h3>
+            <p class="text-gray-600 text-3xl mb-14 font-black uppercase tracking-widest text-blue-600">БӘЙГЕ ЖЕҢІМПАЗЫ!</p>
+            <button onclick="location.reload()" class="bg-yellow-400 text-yellow-950 px-20 py-8 rounded-[40px] font-black text-4xl shadow-2xl hover:bg-yellow-500 hover:scale-110 transition-all uppercase border-b-8 border-yellow-600">
+                Қайта ойнау
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "5 + 7 нешеге тең?", a: ["11", "12", "13", "14"], c: 1 },
+            { q: "Шаршының неше қабырғасы бар?", a: ["3", "5", "4", "6"], c: 2 },
+            { q: "Ең кіші екі таңбалы санды тап:", a: ["1", "10", "11", "9"], c: 1 },
+            { q: "20 - 8 қанша болады?", a: ["12", "10", "14", "11"], c: 0 },
+            { q: "3 ондық пен 5 бірлік қандай сан?", a: ["53", "30", "35", "8"], c: 2 },
+            { q: "Бір аптада неше күн бар?", a: ["5", "10", "12", "7"], c: 3 },
+            { q: "2, 4, 6, ... келесі санды тап?", a: ["7", "8", "10", "9"], c: 1 },
+            { q: "Үшбұрыштың неше бұрышы бар?", a: ["2", "4", "3", "5"], c: 2 },
+            { q: "100-ден 1-ді азайтса неше қалады?", a: ["90", "99", "89", "10"], c: 1 },
+            { q: "Екі қолда неше саусақ бар?", a: ["5", "20", "10", "15"], c: 2 },
+            { q: "9 бен 7-нің қосындысы?", a: ["15", "16", "17", "18"], c: 1 }
+        ];
+
+        let state = {
+            score1: 0,
+            score2: 0,
+            activeTeam: null,
+            maxScore: 6,
+            usedQuestions: []
+        };
+
+        function openQuestion(team) {
+            state.activeTeam = team;
+            const modalColor = document.getElementById('modal-team-color');
+            modalColor.className = `w-5 h-14 rounded-full ${team === 1 ? 'bg-blue-600' : 'bg-orange-600'}`;
+
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * questions.length);
+            } while (state.usedQuestions.includes(randomIndex) && state.usedQuestions.length < questions.length);
+
+            if (state.usedQuestions.length >= questions.length) state.usedQuestions = [];
+            state.usedQuestions.push(randomIndex);
+
+            const q = questions[randomIndex];
+            document.getElementById('question-header').innerText = `${team === 1 ? '«ТҰЛПАР»' : '«СУҢҚАР»'} ТОБЫ`;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            q.a.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-center p-10 rounded-[40px] border-4 border-gray-100 transition-all font-black text-3xl shadow-md hover:scale-105 ${team === 1 ? 'hover:bg-blue-600 hover:text-white hover:border-blue-600' : 'hover:bg-orange-600 hover:text-white hover:border-orange-600'}`;
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, q.c);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function checkAnswer(selected, correct) {
+            const isCorrect = selected === correct;
+            const team = state.activeTeam;
+
+            if (isCorrect) {
+                state[`score${team}`]++;
+                updateBoard();
+                if (state[`score${team}`] >= state.maxScore) {
+                    setTimeout(() => showWin(team), 800);
+                } else {
+                    alertFeedback("ЖАРАЙСЫҢ! ДҰРЫС ЖАУАП!", "success");
+                }
+            } else {
+                alertFeedback("ҚАТЕ! ОЙЛАНЫП КӨРІҢІЗ!", "error");
+            }
+            closeModal();
+        }
+
+        function updateBoard() {
+            document.getElementById('score1').innerText = `${state.score1} ұпай`;
+            document.getElementById('score2').innerText = `${state.score2} ұпай`;
+            const pos1 = (state.score1 / state.maxScore) * 82;
+            const pos2 = (state.score2 / state.maxScore) * 82;
+            document.getElementById('horse1').style.left = `${pos1}%`;
+            document.getElementById('horse2').style.left = `${pos2}%`;
+        }
+
+        function showWin(team) {
+            const teamName = team === 1 ? "«ТҰЛПАР» ТОБЫ" : "«СУҢҚАР» ТОБЫ";
+            document.getElementById('winner-name').innerText = teamName;
+            document.getElementById('win-modal').classList.remove('hidden');
+        }
+
+        function alertFeedback(msg, type) {
+            const feedback = document.createElement('div');
+            feedback.className = `fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-20 py-12 rounded-[50px] text-white font-black text-5xl z-[100] shadow-2xl border-[10px] border-white transition-all duration-500 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            feedback.innerText = msg;
+            document.body.appendChild(feedback);
+            setTimeout(() => {
+                feedback.style.opacity = '0';
+                feedback.style.transform = 'translate(-50%, -50%) scale(0.8)';
+                setTimeout(() => feedback.remove(), 500);
+            }, 1000);
+        }
+
+        function resetGame() {
+            state.score1 = 0;
+            state.score2 = 0;
+            state.usedQuestions = [];
+            updateBoard();
+        }
+    </script>
+
+<style>
+  .khan-mini-watermark {
+      position: fixed;
+      left: 15px;
+      bottom: 15px;
+      z-index: 2147483647; /* Максимальный z-index чтобы быть поверх всего */
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      padding: 6px 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.05);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      opacity: 0.8;
+  }
+  .khan-mini-watermark:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background: #fff;
+      opacity: 1;
+  }
+  .khan-mini-watermark__icon {
+      width: 16px; height: 16px; color: #E1306C; /* Цвет Инстаграм */
+  }
+</style>
+<a href="https://www.instagram.com/ayaulym_makhan/" target="_blank" class="khan-mini-watermark">
+    <svg class="khan-mini-watermark__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span>Аяулым Махан</span>
+</a>
+
+</body>
+</html>
